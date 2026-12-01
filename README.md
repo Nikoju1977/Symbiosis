@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Prototype 0.3 — art frugal
+## Prototype 0.4 — L’infiniment vivant
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -35,3 +35,6 @@ Aucun service payant obligatoire, aucune clé API, aucune facturation de calcul 
 - Alea 1.0.1 ([source](https://github.com/coverslide/node-alea)), MIT, copie locale `vendor/alea.js` et licence conservée `vendor/alea.LICENSE`. Blob amont b5a6e2de1599f324f7a8a03d78bb09eac8cd4cef. Génération déterministe testée sur 1 000 valeurs; pas de benchmark énergétique comparatif.
 - Ramifications récursives originales précalculées (155 segments), réseau de 180 points. Aucun moteur lourd ajouté.
 - Le choix d'une bibliothèque doit être justifié par des fonctions réellement utiles, sa licence et un test de charge; la petite taille seule ne démontre pas une meilleure efficacité électrique.
+
+## Direction artistique — un minimalisme grandiose
+Trois compositions sélectionnables : Arbre (202 segments précalculés, branches et racines, visibilité modulée par la vitalité), Sphère (un cercle et des particules), Réseau (écosystème initial). Noir profond, lumière ivoire et or, respiration lente, projection contemplative sans panneaux, sortie par Échap ou bouton. Aucun asset externe ajouté. Les compteurs de nœuds concernent le modèle, non le nombre de traits affichés. Syntaxe et géométrie vérifiées ; rendu, ergonomie et consommation électrique restent à mesurer sur appareil réel.
