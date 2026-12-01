@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Version 1.1 — Installation
+## Version 1.2 — Lumière et profondeur
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -76,3 +76,6 @@ Le bouton Lancer l’exposition active le cinéma autonome, la projection sans p
 4. Effectuer un essai d’endurance de deux heures, puis une journée, vérifier les exports, la température et l’absence de panne. Si disponible, utiliser un wattmètre emprunté pour la mesure réelle.
 
 Tests logiques et initialisation avec DOM simulé réussis. Le scénario Chromium via HTTP local couvre six scènes, cache hors ligne, restauration, raccourcis et exports; son exécution CI n'a pas été confirmée. Site GitHub Pages et consommation réelle non confirmés. Aucun coût logiciel obligatoire ajouté.
+
+## Lumière et profondeur — v1.2
+La sphère est désormais une projection orthographique de 180 points de Fibonacci distribués sur une surface sphérique, avec rotation lente et trois classes de profondeur lumineuse. L’arbre pousse par interpolation de ses segments au lieu d’apparitions abruptes par niveaux. Le fond radial sombre précalculé est conservé en projection. Les marques mémorielles sont calculées uniquement lors des changements de mémoire; les cellules actives de morphogenèse sont mises en cache pour la graine en cours. Aucun shader, moteur 3D, asset distant, ou nouvelle bibliothèque. Tests logiques (29 964 assertions) et simulation Canvas/DOM : six scènes à cinq niveaux de vitalité, commandes numériques finies, géométrie sphérique et caches vérifiés. La qualité perceptuelle, les performances navigateur réelles et la consommation électrique restent à mesurer.
