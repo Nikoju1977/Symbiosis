@@ -1,0 +1,7 @@
+const fs=require('node:fs'), assert=require('node:assert/strict');
+const html=fs.readFileSync('index.html','utf8');
+const js=html.match(/<script>([\s\S]*?)<\/script>/)[1];
+new Function(js);
+const advance=js.match(/function advance\(dt\)\{[^\n]+/)[0];
+const result=new Function("const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));const state={v:.55,water:.65,stress:.18,eco:true,paused:false,phase:0,t:0,care:0};"+advance+";for(let i=0;i<200;i++)advance(.1);const balanced=state.v;state.stress=1;state.water=0;for(let i=0;i<200;i++)advance(.1);const damaged=state.v,phase=state.phase;state.stress=0;state.water=1;state.care=1;for(let i=0;i<200;i++)advance(.1);return {balanced,damaged,phase,recovered:state.v}")();
+assert.ok(result.balanced>.5);assert.ok(result.damaged<.25);assert.equal(result.phase,2);assert.ok(result.recovered>.8);console.log(result);
