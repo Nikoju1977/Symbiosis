@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Prototype 0.9 — L’œuvre infinie
+## Version 1.0 — La sublime simplicité
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -59,3 +59,9 @@ La mémoire agrégée existante produit un profil artistique calculé uniquement
 
 ## L’œuvre infinie — v0.9
 Six chapitres par cycle de 30 minutes actives. Une graine dérivée du numéro de cycle renouvelle les géométries; chaque chapitre dispose de paramètres déterministes bornés (rotation, échelle, tempo, teinte de l’arbre, pression, transposition). Les données de la mémoire collective restent conservées. Les tableaux de géométrie sont remplacés, le journal reste borné à 500 événements. Aucun nouveau service, fichier média ou oscillateur. 4096 graines de cycles distinctes et leurs variations ont été testées en logique; il ne s’agit pas d’une exécution continue de 85 jours ni d’une garantie de non-répétition perceptuelle. La durée dépend du temps de simulation actif. Les essais navigateur et la consommation réelle restent à confirmer.
+
+## La sublime simplicité — v1.0
+Transitions au noir de 8 secondes de part et d'autre des limites de chapitres, sans second canvas et désactivées si le mouvement réduit est demandé. Cadence adaptative optionnelle : mesure du temps JavaScript de soumission des commandes de rendu sur fenêtres de 12 images, réduction après 3 fenêtres coûteuses et remontée après 12 fenêtres peu coûteuses, dans les limites de cadence et de qualité choisies. Export JSON des compteurs de rendu (images, pixels soumis, durée JS cumulée/moyenne/maximale), réinitialisation manuelle. Ces indicateurs ne sont ni des mesures CPU/GPU exhaustives ni des watts. Cache v1.0. Tests logiques réussis, projection et endurance réelles non vérifiées.
+
+### Protocole d'exposition et de mesure
+Utiliser le matériel existant, la même luminosité d'écran/projecteur, le même écosystème et la même composition. Comparer repos, statique, 1, 6, 12 et 24 images/s (désactiver l'adaptation pour comparaison), audio désactivé puis activé; attendre la stabilisation, mesurer au moins 5 minutes par condition, trois répétitions, exporter les compteurs. Si un wattmètre est disponible, relever séparément la puissance du poste et du projecteur ou la puissance totale, calculer Wh = W moyen × heures. À défaut ne rapporter que les métriques logicielles. Pour l'endurance, tester 2 h puis une journée de projection, sauvegarder la mémoire, vérifier absence d'erreur, audio, commandes, cache hors ligne et restauration. Aucun achat requis pour les essais logiciels.
