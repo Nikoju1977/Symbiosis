@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Prototype 0.7 — Mémoire du vivant
+## Prototype 0.8 — Évolution
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -53,3 +53,6 @@ Trois compositions sélectionnables : Arbre (202 segments précalculés, branche
 
 ## Mémoire du vivant — v0.7
 Les interventions du public sont cumulées en deux compteurs (plafond de 1 million chacun) et une grille de 12×12 zones signées bornées de -255 à 255. Les traces apparaissent comme de petits anneaux or ou cuivre. Pas d'identité, de coordonnées fines, ni d'horodatage dans la mémoire persistante. Sauvegarde locale groupée après 1,5 s ou en quittant la page; export et restauration JSON (16 Ko maximum), import validé et remplacement/effacement avec confirmation. Le bouton Recommencer réinitialise la simulation mais conserve la mémoire. Pas de synchronisation entre appareils ni de gestion des écritures simultanées par plusieurs onglets. Le navigateur peut supprimer le stockage : conserver des exports. Le journal de session exportable est distinct de la mémoire agrégée. Cache v0.7 versionné. Tests logiques réussis; tests de persistance et rendu Chromium en conditions réelles à confirmer.
+
+## Évolution — v0.8
+La mémoire agrégée existante produit un profil artistique calculé uniquement lors d'une modification ou restauration : maturité logarithmique saturée à 1000 interactions, équilibre signé pondéré, diversité et centre spatial des traces. Ce profil module la cible de vitalité (±0,16), l'échelle, le cadrage, les ramifications, les couleurs de l'arbre, les intervalles harmoniques et la pression fictive des prochains chapitres. Le schéma de sauvegarde v1 est inchangé. Aucun oscillateur supplémentaire, aucun nouveau service ni bibliothèque. Ces coefficients relèvent de la dramaturgie artistique, pas de modèles biologiques validés. Tests logiques réussis; essais navigateur, écoute et mesures énergétiques réelles à confirmer.
