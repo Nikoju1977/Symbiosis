@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Prototype 0.4 — L’infiniment vivant
+## Prototype 0.5 — The Living Universe
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -38,3 +38,9 @@ Aucun service payant obligatoire, aucune clé API, aucune facturation de calcul 
 
 ## Direction artistique — un minimalisme grandiose
 Trois compositions sélectionnables : Arbre (202 segments précalculés, branches et racines, visibilité modulée par la vitalité), Sphère (un cercle et des particules), Réseau (écosystème initial). Noir profond, lumière ivoire et or, respiration lente, projection contemplative sans panneaux, sortie par Échap ou bouton. Aucun asset externe ajouté. Les compteurs de nœuds concernent le modèle, non le nombre de traits affichés. Syntaxe et géométrie vérifiées ; rendu, ergonomie et consommation électrique restent à mesurer sur appareil réel.
+
+## The Living Universe — v0.5
+- Six compositions : Arbre, Sphère, Réseau, Genesis (phyllotaxie), Morphogenèse (motif Gray-Scott discret pré-calculé, grille 36×36, 96 itérations par graine à la première utilisation), Infinity (9 horizons).
+- Cinéma autonome : six chapitres de 5 minutes, temps de simulation actif (pause, onglet masqué et mode statique interrompent le déroulement). Le chapitre suivant permet un passage manuel. La sélection manuelle d'une composition quitte le cinéma. La pression fictive change à chaque chapitre.
+- Cadences cibles 1/6/12/24 images par seconde, plafonnées à 12 en mode sobre et 6 avec préférence de mouvement réduit. Statique : pas de boucle périodique ni audio, rendu sur action/visibilité/redimensionnement. Aucun service supplémentaire.
+- Module original `living.js`, aucune nouvelle bibliothèque. Tests mathématiques reproductibles; essais navigateur et mesure réelle de la puissance électrique non confirmés.
