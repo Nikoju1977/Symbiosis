@@ -16,5 +16,9 @@ for(let t=0;t<steps;t++){for(let y=0;y<size;y++)for(let x=0;x<size;x++){const i=
 return {size,values:b}}
 // Stateless variations: no growing collection of scenes or persistent timer.
 function variation(seed,seconds){const t=Number.isFinite(seconds)?Math.max(0,seconds):0,cycle=Math.min(Number.MAX_SAFE_INTEGER,Math.floor(t/1800)),chapter=chapterAt(t);let h=2166136261;const key=String(seed).slice(0,128)+':'+cycle+':'+chapter;for(let i=0;i<key.length;i++)h=Math.imul(h^key.charCodeAt(i),16777619)>>>0;function next(){h=(Math.imul(h,1664525)+1013904223)>>>0;return h/4294967296}return {cycle,chapter,geometrySeed:String(seed).slice(0,128)+':cycle:'+cycle,rotation:(next()-.5)*.24,scale:.91+next()*.18,hue:Math.round((next()-.5)*18),transpose:Math.floor(next()*5)-2,stress:(next()-.5)*.12,tempo:.8+next()*.4}}
-return {chapters,chapterAt,phyllotaxis,morphogenesis,variation};
+// Artistic analogies across scales, not a physical model or literal magnification.
+const scaleNames=Object.freeze(['Cellule','Tissu','Végétal','Constellation','Galaxie']);
+function scaleAtlas(count=180){count=Math.max(1,Math.min(180,Math.floor(count)||1));const frames=Array.from({length:5},()=>new Float32Array(count*2));const golden=Math.PI*(3-Math.sqrt(5));for(let i=0;i<count;i++){const u=(i+.5)/count,a=i*golden,r=Math.sqrt(u),arm=i%3,branch=i%5;const xy=[[Math.cos(a)*(.65+.22*r),Math.sin(a)*(.65+.22*r)],[.48*Math.cos(branch*2*Math.PI/5)+.28*r*Math.cos(a),.48*Math.sin(branch*2*Math.PI/5)+.28*r*Math.sin(a)],[r*Math.cos(a),r*Math.sin(a)],[r*Math.cos(a)*(.7+.3*Math.sin(i*3.1)),r*Math.sin(a)*(.7+.3*Math.sin(i*3.1))],[r*Math.cos(arm*2*Math.PI/3+u*5.2+.22*Math.sin(a)),r*Math.sin(arm*2*Math.PI/3+u*5.2+.22*Math.sin(a))]];for(let k=0;k<5;k++){frames[k][i*2]=xy[k][0];frames[k][i*2+1]=xy[k][1]}}return frames}
+function scaleJourney(seconds){const t=Number.isFinite(seconds)?Math.max(0,seconds):0,p=(t%240)/30,k=Math.floor(p),f=p-k,a=k<=4?k:8-k,b=k<4?k+1:7-k;const mix=f*f*(3-2*f);return {a,b,mix,zoom:1+.16*Math.sin(Math.PI*mix),label:scaleNames[mix<.5?a:b]}}
+return {chapters,chapterAt,phyllotaxis,morphogenesis,variation,scaleAtlas,scaleJourney};
 });
