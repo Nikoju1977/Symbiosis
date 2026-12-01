@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Prototype 0.1
+## Prototype 0.2 — sobriété locale
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -19,3 +19,11 @@ Projet de candidature Stereolux Arts Technologies Écologies 2027, sous réserve
 
 ## Publication
 Dans Settings → Pages, sélectionner Deploy from a branch, main, / (root), puis Save. La publication doit être vérifiée après activation.
+
+## Sobriété mesurable
+- Canvas 2D natif, sans moteur 3D ni IA distante, sans dépendance de rendu.
+- Graphe des 180 points calculé une seule fois : 16 110 comparaisons au démarrage, aucune recherche de voisin au rendu. Travail de parcours par image linéaire en nombre de points.
+- Mode sobre : cible 12 images/s, au plus environ 400 000 pixels, résolution <= 0,75 fois la taille CSS. Mode détaillé : cible 24 images/s, environ 1,2 million de pixels maximum. Préférence mouvement réduit : cible 6 images/s.
+- Temporisation et contexte audio suspendus quand la page est masquée, la scène hors champ ou la pause activée. La météo est demandée uniquement sur action volontaire.
+- Les compteurs de pixels, images/s et images rendues ne sont pas des watts. Protocole proposé : même appareil, luminosité et scène; mesurer au wattmètre la puissance moyenne sur 5 minutes pour repos, mode sobre et détaillé, répéter trois fois et comparer les Wh. Aucun gain électrique n'est revendiqué sans mesure.
+- Syntaxe, graphe et modèle de vitalité contrôlés; résultat Chromium Actions et appareils physiques à vérifier.
