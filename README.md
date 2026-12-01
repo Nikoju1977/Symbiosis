@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Prototype 0.8 — Évolution
+## Prototype 0.9 — L’œuvre infinie
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -56,3 +56,6 @@ Les interventions du public sont cumulées en deux compteurs (plafond de 1 milli
 
 ## Évolution — v0.8
 La mémoire agrégée existante produit un profil artistique calculé uniquement lors d'une modification ou restauration : maturité logarithmique saturée à 1000 interactions, équilibre signé pondéré, diversité et centre spatial des traces. Ce profil module la cible de vitalité (±0,16), l'échelle, le cadrage, les ramifications, les couleurs de l'arbre, les intervalles harmoniques et la pression fictive des prochains chapitres. Le schéma de sauvegarde v1 est inchangé. Aucun oscillateur supplémentaire, aucun nouveau service ni bibliothèque. Ces coefficients relèvent de la dramaturgie artistique, pas de modèles biologiques validés. Tests logiques réussis; essais navigateur, écoute et mesures énergétiques réelles à confirmer.
+
+## L’œuvre infinie — v0.9
+Six chapitres par cycle de 30 minutes actives. Une graine dérivée du numéro de cycle renouvelle les géométries; chaque chapitre dispose de paramètres déterministes bornés (rotation, échelle, tempo, teinte de l’arbre, pression, transposition). Les données de la mémoire collective restent conservées. Les tableaux de géométrie sont remplacés, le journal reste borné à 500 événements. Aucun nouveau service, fichier média ou oscillateur. 4096 graines de cycles distinctes et leurs variations ont été testées en logique; il ne s’agit pas d’une exécution continue de 85 jours ni d’une garantie de non-répétition perceptuelle. La durée dépend du temps de simulation actif. Les essais navigateur et la consommation réelle restent à confirmer.
