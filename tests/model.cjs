@@ -9,3 +9,9 @@ assert.ok(result.balanced>.5);assert.ok(result.damaged<.25);assert.equal(result.
 const Alea=require('../vendor/alea.js');const a=Alea('symbiosis'),b=Alea('symbiosis');for(let i=0;i<1000;i++){const value=a();assert.equal(value,b());assert.ok(value>=0&&value<1)}
 const parts=[js.match(/let seed='symbiosis-2027'[^\n]+/)[0],js.match(/function makePoints\(\)\{[^\n]+/)[0],js.match(/function makeBotanical\(\)\{[^\n]+/)[0]].join('\n');
 const graph=new Function('Alea','let points=[];'+parts+';makePoints();makeBotanical();return {nodes:points.length,branches:botanical.length,valid:points.every((p,i)=>i===0?p.parent===-1:p.parent>=0&&p.parent<i),finite:botanical.every(b=>[b.x,b.y,b.nx,b.ny].every(Number.isFinite))}')(Alea);assert.deepEqual(graph,{nodes:180,branches:155,valid:true,finite:true});console.log(graph);
+
+const Living=require('../living.js');
+assert.deepEqual([0,300,600,900,1200,1500,1800].map(Living.chapterAt),[0,1,2,3,4,5,0]);
+const spiral=Living.phyllotaxis();assert.equal(spiral.length,180);assert.ok(spiral.every(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&Math.hypot(x,y)<=1));
+const m1=Living.morphogenesis(Alea('test')),m2=Living.morphogenesis(Alea('test'));assert.equal(m1.values.length,1296);assert.deepEqual(m1.values,m2.values);assert.ok(m1.values.every(v=>Number.isFinite(v)&&v>=0&&v<=1));assert.ok(m1.values.some(v=>v>.06));
+console.log('Living geometry and chapter cycle passed');
