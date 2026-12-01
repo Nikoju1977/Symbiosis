@@ -15,3 +15,5 @@ assert.deepEqual([0,300,600,900,1200,1500,1800].map(Living.chapterAt),[0,1,2,3,4
 const spiral=Living.phyllotaxis();assert.equal(spiral.length,180);assert.ok(spiral.every(([x,y])=>Number.isFinite(x)&&Number.isFinite(y)&&Math.hypot(x,y)<=1));
 const m1=Living.morphogenesis(Alea('test')),m2=Living.morphogenesis(Alea('test'));assert.equal(m1.values.length,1296);assert.deepEqual(m1.values,m2.values);assert.ok(m1.values.every(v=>Number.isFinite(v)&&v>=0&&v<=1));assert.ok(m1.values.some(v=>v>.06));
 console.log('Living geometry and chapter cycle passed');
+
+const Score=require('../score.js');for(let ch=0;ch<6;ch++)for(let t=0;t<1800;t+=13){const p=Score.plan(.7,.3,ch,t);assert.equal(p.frequencies.length,4);assert.ok(p.frequencies.every(f=>Number.isFinite(f)&&f>0&&f<500));assert.ok(p.level>=0&&p.level<=.14);assert.deepEqual(p,Score.plan(.7,.3,ch,t));}assert.equal(Score.plan(.5,.2,0,0).level,0);assert.ok(Score.plan(.5,.2,3,100).level>0);console.log('Score: 834 deterministic musical states passed');
