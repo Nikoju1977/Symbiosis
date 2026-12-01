@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Prototype 0.2 — sobriété locale
+## Prototype 0.3 — art frugal
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -27,3 +27,11 @@ Dans Settings → Pages, sélectionner Deploy from a branch, main, / (root), pui
 - Temporisation et contexte audio suspendus quand la page est masquée, la scène hors champ ou la pause activée. La météo est demandée uniquement sur action volontaire.
 - Les compteurs de pixels, images/s et images rendues ne sont pas des watts. Protocole proposé : même appareil, luminosité et scène; mesurer au wattmètre la puissance moyenne sur 5 minutes pour repos, mode sobre et détaillé, répéter trois fois et comparer les Wh. Aucun gain électrique n'est revendiqué sans mesure.
 - Syntaxe, graphe et modèle de vitalité contrôlés; résultat Chromium Actions et appareils physiques à vérifier.
+
+## Politique de gratuité et de réemploi
+Aucun service payant obligatoire, aucune clé API, aucune facturation de calcul distante. Exécution locale sans réseau hors météo facultative (désactivable, conditions du fournisseur à vérifier selon l'usage). GitHub Pages et Actions publics selon conditions et quotas du fournisseur, sans garantie de gratuité future. L'électricité et le matériel existant ont un coût réel.
+
+## Composants libres intégrés
+- Alea 1.0.1 ([source](https://github.com/coverslide/node-alea)), MIT, copie locale `vendor/alea.js` et licence conservée `vendor/alea.LICENSE`. Blob amont b5a6e2de1599f324f7a8a03d78bb09eac8cd4cef. Génération déterministe testée sur 1 000 valeurs; pas de benchmark énergétique comparatif.
+- Ramifications récursives originales précalculées (155 segments), réseau de 180 points. Aucun moteur lourd ajouté.
+- Le choix d'une bibliothèque doit être justifié par des fonctions réellement utiles, sa licence et un test de charge; la petite taille seule ne démontre pas une meilleure efficacité électrique.
