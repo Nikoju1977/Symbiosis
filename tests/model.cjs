@@ -5,3 +5,7 @@ new Function(js);
 const advance=js.match(/function advance\(dt\)\{[^\n]+/)[0];
 const result=new Function("const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v));const state={v:.55,water:.65,stress:.18,eco:true,paused:false,phase:0,t:0,care:0};"+advance+";for(let i=0;i<200;i++)advance(.1);const balanced=state.v;state.stress=1;state.water=0;for(let i=0;i<200;i++)advance(.1);const damaged=state.v,phase=state.phase;state.stress=0;state.water=1;state.care=1;for(let i=0;i<200;i++)advance(.1);return {balanced,damaged,phase,recovered:state.v}")();
 assert.ok(result.balanced>.5);assert.ok(result.damaged<.25);assert.equal(result.phase,2);assert.ok(result.recovered>.8);console.log(result);
+
+const Alea=require('../vendor/alea.js');const a=Alea('symbiosis'),b=Alea('symbiosis');for(let i=0;i<1000;i++){const value=a();assert.equal(value,b());assert.ok(value>=0&&value<1)}
+const parts=[js.match(/let seed='symbiosis-2027'[^\n]+/)[0],js.match(/function makePoints\(\)\{[^\n]+/)[0],js.match(/function makeBotanical\(\)\{[^\n]+/)[0]].join('\n');
+const graph=new Function('Alea','let points=[];'+parts+';makePoints();makeBotanical();return {nodes:points.length,branches:botanical.length,valid:points.every((p,i)=>i===0?p.parent===-1:p.parent>=0&&p.parent<i),finite:botanical.every(b=>[b.x,b.y,b.nx,b.ny].every(Number.isFinite))}')(Alea);assert.deepEqual(graph,{nodes:180,branches:155,valid:true,finite:true});console.log(graph);
