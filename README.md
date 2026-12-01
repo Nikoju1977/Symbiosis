@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Prototype 0.5 — The Living Universe
+## Prototype 0.6 — Le souffle du vivant
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -44,3 +44,9 @@ Trois compositions sélectionnables : Arbre (202 segments précalculés, branche
 - Cinéma autonome : six chapitres de 5 minutes, temps de simulation actif (pause, onglet masqué et mode statique interrompent le déroulement). Le chapitre suivant permet un passage manuel. La sélection manuelle d'une composition quitte le cinéma. La pression fictive change à chaque chapitre.
 - Cadences cibles 1/6/12/24 images par seconde, plafonnées à 12 en mode sobre et 6 avec préférence de mouvement réduit. Statique : pas de boucle périodique ni audio, rendu sur action/visibilité/redimensionnement. Aucun service supplémentaire.
 - Module original `living.js`, aucune nouvelle bibliothèque. Tests mathématiques reproductibles; essais navigateur et mesure réelle de la puissance électrique non confirmés.
+
+## Le souffle du vivant — v0.6
+- Partition originale à quatre oscillateurs, six modes harmoniques, silences, panoramique stéréo si disponible, volume réglable (35 % par défaut), son facultatif. Paramètres actualisés au plus deux fois par seconde en régime normal. Aucun échantillon ni dépendance audio. Le contexte est suspendu en mode statique, pause ou hors champ.
+- Projection contemplative sur fond sombre uni, poésie masquable, contrôles hors scène rendus inertes pendant la projection.
+- Service worker avec cache versionné des ressources locales, HTTPS/localhost requis; météo facultative non mise en cache. Première installation en ligne nécessaire pour la version web; les fichiers téléchargés restent utilisables via un serveur local ou index.html sans service worker.
+- 834 états musicaux contrôlés; tests logiques exécutés, tests Chromium enrichis mais résultat CI et rendu sonore physique non confirmés. Aucune mesure énergétique en watts.
