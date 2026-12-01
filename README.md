@@ -5,7 +5,7 @@ Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 ## Intention
 Une installation audiovisuelle interactive dans laquelle le public agit sur un écosystème fictif. Les quatre actes (naissance, interdépendance, rupture, renaissance) interrogent la relation entre le vivant, la technique et la sobriété numérique.
 
-## Version 1.0 — La sublime simplicité
+## Version 1.1 — Installation
 Ouvrir index.html dans un navigateur moderne, ou servir le dossier avec `python -m http.server 8000`. Aucun build ni clé API nécessaire. Interaction tactile/souris/clavier, synthèse sonore facultative, deux budgets de rendu, export PNG et journal JSON, plein écran. Météo de Nantes optionnelle via Open-Meteo (humidité modélisée, non mesurée sur place). Le modèle n'est pas une simulation scientifique.
 
 ## Origines
@@ -65,3 +65,14 @@ Transitions au noir de 8 secondes de part et d'autre des limites de chapitres, s
 
 ### Protocole d'exposition et de mesure
 Utiliser le matériel existant, la même luminosité d'écran/projecteur, le même écosystème et la même composition. Comparer repos, statique, 1, 6, 12 et 24 images/s (désactiver l'adaptation pour comparaison), audio désactivé puis activé; attendre la stabilisation, mesurer au moins 5 minutes par condition, trois répétitions, exporter les compteurs. Si un wattmètre est disponible, relever séparément la puissance du poste et du projecteur ou la puissance totale, calculer Wh = W moyen × heures. À défaut ne rapporter que les métriques logicielles. Pour l'endurance, tester 2 h puis une journée de projection, sauvegarder la mémoire, vérifier absence d'erreur, audio, commandes, cache hors ligne et restauration. Aucun achat requis pour les essais logiciels.
+
+## Installation — v1.1
+Le bouton Lancer l’exposition active le cinéma autonome, la projection sans panneaux, le mode sobre à 6 images/s maximum et masque la poésie. Le son reste facultatif via la case dédiée. Espace : soin, P : pause/reprise, N : chapitre suivant, Échap : quitter la projection. Le mode statique ou en pause ignore le fondu au noir pour éviter une image immobilisée dans l'obscurité.
+
+### Mise en place gratuite
+1. Télécharger le ZIP du dépôt, décompresser, ouvrir `index.html` dans un navigateur moderne (les ressources sont locales). Pour une origine stable et le cache hors ligne, utiliser `python -m http.server 8000 --bind 127.0.0.1` si Python est déjà installé, puis `http://127.0.0.1:8000/`.
+2. Brancher l’écran ou le vidéoprojecteur disponible et sélectionner Lancer l’exposition. Autoriser le son seulement si nécessaire. Régler la luminosité au niveau adapté à la salle.
+3. Exporter la mémoire à la fin de chaque journée, conserver le JSON sur une clé USB existante ou sur le disque. Ne pas compter exclusivement sur le stockage du navigateur.
+4. Effectuer un essai d’endurance de deux heures, puis une journée, vérifier les exports, la température et l’absence de panne. Si disponible, utiliser un wattmètre emprunté pour la mesure réelle.
+
+Tests logiques et initialisation avec DOM simulé réussis. Le scénario Chromium via HTTP local couvre six scènes, cache hors ligne, restauration, raccourcis et exports; son exécution CI n'a pas été confirmée. Site GitHub Pages et consommation réelle non confirmés. Aucun coût logiciel obligatoire ajouté.
