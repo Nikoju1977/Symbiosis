@@ -1,5 +1,5 @@
 'use strict';
-const CACHE='symbiosis-v1.2',ASSETS=['./index.html','./living.js','./score.js','./memory.js','./exhibit.js','./vendor/alea.js','./vendor/alea.LICENSE'];
+const CACHE='symbiosis-v1.3',ASSETS=['./index.html','./living.js','./score.js','./memory.js','./exhibit.js','./vendor/alea.js','./vendor/alea.LICENSE'];
 self.addEventListener('install',event=>event.waitUntil(caches.open(CACHE).then(cache=>cache.addAll(ASSETS))));
 self.addEventListener('activate',event=>event.waitUntil((async()=>{for(const key of await caches.keys())if(key.startsWith('symbiosis-')&&key!==CACHE)await caches.delete(key);await self.clients.claim()})()));
 self.addEventListener('fetch',event=>{const req=event.request,u=new URL(req.url);if(req.method!=='GET'||u.origin!==self.location.origin)return;const scope=new URL(self.registration.scope);if(!u.pathname.startsWith(scope.pathname))return;if(req.mode==='navigate'){event.respondWith(caches.open(CACHE).then(cache=>cache.match(new URL('index.html',scope).href)).then(hit=>hit||fetch(req)));return}if(!ASSETS.some(path=>new URL(path,scope).href===u.href))return;event.respondWith(caches.open(CACHE).then(cache=>cache.match(req)).then(hit=>hit||fetch(req)))});
