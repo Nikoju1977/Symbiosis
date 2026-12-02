@@ -1,5 +1,14 @@
 # SYMBIOSIS — La mémoire du vivant
 
+## Démarrage rapide et état vérifié — 2 décembre 2026
+
+- **Prototype artistique**, pas un modèle biologique validé ni une installation dont la diffusion est acquise.
+- Démarrage local : `python -m http.server 8000`, puis ouvrir `http://localhost:8000/`. Le son est activé volontairement.
+- Contrôles : `node tests/model.cjs` ; pour le navigateur, installer Playwright et Chromium selon [le workflow](.github/workflows/verify.yml), puis `node tests/browser.cjs`.
+- Dernier contrôle antérieur à cette révision : [Prototype verification](https://github.com/Nikoju1977/Symbiosis/actions/runs/46773841463) — modèle réussi, test navigateur en échec lors du changement de chapitre en projection. Le correctif de synchronisation du test doit repasser la CI; aucune réussite anticipée.
+- [AutoCoder Studio Niko](https://github.com/Nikoju1977/AutoCoder-Studio-Niko) centralise l'audit public; l'inscription ne signifie pas une réparation automatique ni une validation artistique.
+
+
 Création artistique expérimentale · Nicolas Julienne / Studio Niko Design.
 
 ## Intention
