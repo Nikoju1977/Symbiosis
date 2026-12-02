@@ -1,5 +1,19 @@
 # SYMBIOSIS — La mémoire du vivant
 
+<p align="center"><img src="studio-niko-project-cover.svg" width="1200" alt="SYMBIOSIS — illustration de l'identité graphique Studio Niko" /></p>
+
+**Artistes, résidences et lieux culturels** · Installation audiovisuelle interactive et générative sur un écosystème fictif.
+
+[Intention](#intention) · [Sobriété](#sobriété-mesurable) · [Tests du modèle](tests/model.cjs) · [Contrôles GitHub](https://github.com/Nikoju1977/Symbiosis/actions)
+
+| Repères | État |
+| --- | --- |
+| Preuves | [Contrôle antérieur vérifié](https://github.com/Nikoju1977/Symbiosis/actions/runs/46796053379) — consulter la révision associée. |
+| Limites | Prototype artistique ; aucune validation biologique, sélection ou installation publique acquise. |
+
+*La bannière est une illustration graphique, non une capture de l'application. Les droits et attributions restent ceux du dépôt.*
+
+
 ## Démarrage rapide et état vérifié — 2 décembre 2026
 
 - **Prototype artistique**, pas un modèle biologique validé ni une installation dont la diffusion est acquise.
